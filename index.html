@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <title>日语单词刷题背诵工具</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 首页：等级选择 -->
+        <div id="homePage" class="home-page">
+            <div class="home-header">
+                <h1 class="home-title">日语单词学习</h1>
+                <div class="study-stats">
+                    <span class="stats-item">
+                        <span class="stats-num" id="totalWords">0</span>
+                        <span class="stats-label">总词汇</span>
+                    </span>
+                    <span class="stats-divider">|</span>
+                    <span class="stats-item">
+                        <span class="stats-num" id="learnedWords">0</span>
+                        <span class="stats-label">已学</span>
+                    </span>
+                    <span class="stats-divider">|</span>
+                    <span class="stats-item">
+                        <span class="stats-num" id="remainingWords">0</span>
+                        <span class="stats-label">待学</span>
+                    </span>
+                </div>
+            </div>
+
+            <div class="level-cards">
+                <div class="level-card" data-level="N5">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff7f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                        </svg>
+                    </div>
+                    <span class="card-label">JLPT</span>
+                    <span class="card-level">N5</span>
+                    <span class="card-desc">初级入门</span>
+                </div>
+
+                <div class="level-card" data-level="N4">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff7f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <span class="card-label">JLPT</span>
+                    <span class="card-level">N4</span>
+                    <span class="card-desc">初级后期</span>
+                </div>
+
+                <div class="level-card" data-level="N3">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff7f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                        </svg>
+                    </div>
+                    <span class="card-label">JLPT</span>
+                    <span class="card-level">N3</span>
+                    <span class="card-desc">中级日语</span>
+                </div>
+
+                <div class="level-card" data-level="N2">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff7f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <span class="card-label">JLPT</span>
+                    <span class="card-level">N2</span>
+                    <span class="card-desc">中高级</span>
+                </div>
+
+                <div class="level-card" data-level="N1">
+                    <div class="card-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ff7f50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="7"></circle>
+                            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                        </svg>
+                    </div>
+                    <span class="card-label">JLPT</span>
+                    <span class="card-level">N1</span>
+                    <span class="card-desc">高级日语</span>
+                </div>
+            </div>
+
+            <p class="home-subtitle">选择等级开始学习</p>
+
+            <div class="home-footer">
+                <button id="wrongBookBtnHome" class="home-wrong-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span>错题集</span>
+                    <span id="wrongCountHome" class="wrong-badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 学习页面 -->
+        <div id="studyPage" class="study-page hidden">
+            <!-- 顶部导航 -->
+            <header class="header">
+                <div class="header-left">
+                    <button id="backBtn" class="back-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                    </button>
+                    <span id="currentLevelTitle" class="current-level-title">N5 学习</span>
+                </div>
+                <div class="header-right">
+                    <div class="mode-switch">
+                        <button id="modeBtn" class="mode-btn active">刷题</button>
+                        <button id="modeBtnMemorize" class="mode-btn">背诵</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主内容区 -->
+            <main class="main-content">
+                <!-- 单词卡片 -->
+                <div class="word-card">
+                    <div class="word-header">
+                        <span id="masteryStars" class="mastery-stars"></span>
+                        <button id="audioBtn" class="audio-btn" title="播放音频">
+                            <span class="audio-icon">🔊</span>
+                        </button>
+                    </div>
+                    <div class="word-display">
+                        <span id="japaneseWord" class="japanese-word">食べる</span>
+                    </div>
+                    <div id="readingText" class="reading-text">たべる</div>
+                    <div id="meaningText" class="meaning-text hidden">吃；吃饭</div>
+                </div>
+
+                <!-- 选择题模式区域 -->
+                <div id="quizMode" class="quiz-area">
+                    <div id="optionsContainer" class="options-container">
+                        <button class="option-btn" data-index="0">
+                            <span class="option-label">A</span>
+                            <span class="option-text">吃</span>
+                        </button>
+                        <button class="option-btn" data-index="1">
+                            <span class="option-label">B</span>
+                            <span class="option-text">喝</span>
+                        </button>
+                        <button class="option-btn" data-index="2">
+                            <span class="option-label">C</span>
+                            <span class="option-text">看</span>
+                        </button>
+                    </div>
+                    <div id="feedbackArea" class="feedback-area hidden">
+                        <div id="feedbackText" class="feedback-text"></div>
+                    </div>
+                </div>
+
+                <!-- 背诵模式区域 -->
+                <div id="memorizeMode" class="memorize-area hidden">
+                    <div class="memorize-hint">
+                        <p>用心记忆这个单词</p>
+                    </div>
+                </div>
+
+                <!-- 导航区域 -->
+                <div class="navigation-area">
+                    <button id="prevBtn" class="nav-btn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        上一题
+                    </button>
+                    <button id="nextBtn" class="nav-btn primary">
+                        下一题
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- 进度显示 -->
+                <div class="progress-area">
+                    <div class="progress-info">
+                        <span id="progressText">当前: 1/20</span>
+                        <span id="accuracyText" class="hidden">正确率: 80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill" style="width: 5%"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 错题集弹窗 -->
+    <div id="wrongBookModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 错题集</h2>
+                <button id="closeWrongBook" class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="wrongBookStats" class="wrong-book-stats">
+                    <span>错题总数: <strong id="totalWrongCount">0</strong></span>
+                </div>
+                <div id="wrongWordList" class="wrong-word-list">
+                    <!-- 错题列表 -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="reviewWrongWords" class="btn btn-primary">复习错题</button>
+                <button id="clearWrongBook" class="btn btn-secondary">清空错题</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 错题小测弹窗 -->
+    <div id="reviewModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📚 错题小测</h2>
+                <button id="closeReview" class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div id="reviewProgress" class="review-progress">
+                    <span>进度: <strong id="reviewCurrent">0</strong>/<strong id="reviewTotal">0</strong></span>
+                </div>
+                <div id="reviewQuestion" class="review-question">
+                    <!-- 错题小测题目 -->
+                </div>
+                <div id="reviewOptions" class="options-container">
+                    <!-- 选项 -->
+                </div>
+                <div id="reviewFeedback" class="feedback-area hidden">
+                    <div id="reviewFeedbackText" class="feedback-text"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="reviewNext" class="btn btn-primary" disabled>下一题</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 完成小测弹窗 -->
+    <div id="completeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 恭喜完成！</h2>
+            </div>
+            <div class="modal-body complete-body">
+                <div class="complete-icon">✅</div>
+                <p>你已全部答对错题！</p>
+                <p id="completeStats"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="continueToNext" class="btn btn-primary">继续下一组</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 奖励弹窗 -->
+    <div id="rewardModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 太棒了！</h2>
+            </div>
+            <div class="modal-body reward-body">
+                <div class="reward-icon">⭐</div>
+                <p class="reward-message">你已完成20个单词学习！</p>
+                <p class="reward-encourage">你真棒！继续加油！</p>
+                <p id="rewardProgress" class="reward-progress"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="continueLearning" class="btn btn-primary">继续学习</button>
+                <button id="endToday" class="btn btn-secondary">今日结束</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="data/words.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
